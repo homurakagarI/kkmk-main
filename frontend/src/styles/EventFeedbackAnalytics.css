@@ -1,0 +1,830 @@
+.feedback-analytics-container {
+  padding: 2rem;
+}
+
+.feedback-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  justify-self: center;
+  margin-bottom: 2rem;
+}
+
+.feedback-header p{
+  color: #2B3674;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Change to fixed 3 columns */
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+  min-width: 200px; /* Add minimum width */
+  width: 100%; /* Ensure full width */
+  justify-items: center;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-card h2 {
+  font-size: 2rem;
+  margin: 0.5rem 0;
+  color: #FF3D00;
+}
+
+.stat-card h3 {
+  font-size: 1rem;
+  color: #666;
+  margin: 0;
+}
+
+.charts-section {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 5rem;
+  align-items: stretch; /* Add this to ensure equal height */
+}
+
+.sentiment-chart {
+  flex: 1;
+  min-width: 300px;
+  height: 400px;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Add this to contain the chart */
+}
+
+.sentiment-chart h2 {
+  margin-bottom: 1rem;
+  color: #2B3674;
+}
+
+.sentiment-chart > div {
+  flex: 1;
+  position: relative;
+  width: 100%;
+  height: calc(100% - 2rem); /* Subtract header height */
+  justify-items: center;
+}
+
+.word-cloud-container {
+  flex: 1;
+  min-width: 300px;
+  height: 400px;
+  background: white;
+  color: #2B3674;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+}
+
+.events-feedback-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.event-feedback-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.feedback-filters {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.feedback-filters select {
+  padding: 0.75rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background-color: white;
+  color: #2B3674;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+  min-width: 200px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23FF3D00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1em;
+}
+
+.feedback-filters select:hover {
+  border-color: #FF3D00;
+  box-shadow: 0 0 0 3px rgba(255, 61, 0, 0.1);
+}
+
+.feedback-filters select:focus {
+  border-color: #FF3D00;
+  box-shadow: 0 0 0 3px rgba(255, 61, 0, 0.2);
+}
+
+.feedback-filters select option {
+  padding: 0.5rem;
+}
+
+.feedback-filters label {
+  font-weight: 500;
+  color: #2B3674;
+  margin-right: 0.5rem;
+}
+
+.feedback-item {
+  border-left: 3px solid #ff3d00;
+  padding-left: 1rem;
+  margin-bottom: 1rem;
+}
+
+.rating-distribution {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.rating-bar {
+  flex-grow: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: #e9ecef;
+  margin: 0 1rem;
+  overflow: hidden;
+}
+
+.rating-bar-fill {
+  height: 100%;
+  background: #ff3d00;
+  transition: width 0.3s ease;
+}
+
+.feedback-trends {
+  height: 300px;
+  margin-bottom: 2rem;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.highlight-card {
+  animation: pulse 2s infinite;
+}
+
+/* Add responsive behavior */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+  
+  .feedback-filters {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .feedback-filters select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 968px) {
+  .charts-section {
+    flex-direction: column;
+  }
+}
+
+/* Add these styles to your existing CSS file */
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-size: 18px;
+  color: #666;
+}
+
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  font-size: 18px;
+  color: #d32f2f;
+  text-align: center;
+  padding: 20px;
+  border: 1px solid #ffcdd2;
+  border-radius: 4px;
+  background-color: #ffebee;
+  margin: 20px;
+}
+
+.error-banner {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 10px 15px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Date Filter Styles for Event Feedback */
+.feedback-filter-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 20px;
+  position: relative;
+  padding: 0 20px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.feedback-date-filter-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #4A5568;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.feedback-date-filter-button:hover {
+  background-color: #F7FAFC;
+  border-color: #CBD5E0;
+}
+
+.feedback-date-filter-button span {
+  font-weight: 500;
+}
+
+.feedback-date-reset-button {
+  background-color: transparent;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #718096;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.feedback-date-reset-button:hover {
+  background-color: #F7FAFC;
+  color: #4A5568;
+}
+
+.feedback-date-filter-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 20px;
+  width: 320px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  z-index: 100;
+  margin-top: 8px;
+  border: 1px solid #E2E8F0;
+  animation: feedbackFadeIn 0.2s ease;
+}
+
+@keyframes feedbackFadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.feedback-date-filter-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.feedback-date-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.feedback-date-input-group label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4A5568;
+}
+
+.feedback-date-picker {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: #F7FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #2D3748;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.feedback-date-picker:focus {
+  border-color: #FF3D00;
+  box-shadow: 0 0 0 2px rgba(255, 61, 0, 0.1);
+}
+
+.feedback-date-filter-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.feedback-apply-filter-button {
+  flex: 1;
+  padding: 10px 15px;
+  background-color: #FF3D00;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.feedback-apply-filter-button:hover {
+  background-color: #E63600;
+}
+
+.feedback-cancel-filter-button {
+  flex: 1;
+  padding: 10px 15px;
+  background-color: white;
+  color: #4A5568;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.feedback-cancel-filter-button:hover {
+  background-color: #F7FAFC;
+}
+
+.feedback-filter-active-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: #FFF5F2;
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin: 0 20px 20px;
+  border-left: 4px solid #FF3D00;
+}
+
+.feedback-filter-active-bar span {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: #4A5568;
+}
+
+/* Export Button Styling */
+.feedback-export-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background-color: #EE3F24;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  margin-left: auto;
+}
+
+.feedback-export-button:hover {
+  background-color: #D83921;
+  transform: translateY(-1px);
+}
+
+.feedback-export-button svg {
+  margin-right: 5px;
+}
+
+/* Add loading overlay for export process */
+.feedback-export-loading {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1010;
+}
+
+.feedback-export-loading-content {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.feedback-export-spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #FF3D00;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+/* Print styles for when users print directly from browser */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  
+  .feedback-analytics-container,
+  .feedback-analytics-container * {
+    visibility: visible;
+  }
+  
+  .feedback-analytics-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 15px !important;
+  }
+  
+  .feedback-filter-container,
+  .feedback-filters,
+  button {
+    display: none !important;
+  }
+  
+  .stats-grid {
+    page-break-inside: avoid;
+  }
+  
+  .charts-section {
+    page-break-inside: avoid;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .sentiment-chart,
+  .word-cloud-container {
+    page-break-inside: avoid;
+    width: 100% !important;
+    height: auto !important;
+    margin-bottom: 30px !important;
+  }
+  
+  .event-feedback-card {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
+/* Feedback view toggle styling */
+.feedback-view-toggle {
+  display: flex;
+  margin-bottom: 20px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.feedback-view-toggle button {
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 500;
+  color: #666;
+  transition: all 0.2s ease;
+}
+
+.feedback-view-toggle button.active {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.feedback-view-toggle button:hover:not(.active) {
+  background-color: #e0e0e0;
+}
+
+/* Volunteer feedback grid */
+.volunteer-feedback-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.volunteer-feedback-card {
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.volunteer-feedback-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.volunteer-feedback-card h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+}
+
+.feedback-item.volunteer {
+  margin-top: 10px;
+  background-color: rgba(76, 175, 80, 0.05);
+  border-left: 4px solid #4CAF50;
+  padding: 10px;
+  border-radius: 0 4px 4px 0;
+}
+
+.feedback-comment {
+  margin-bottom: 8px;
+  line-height: 1.5;
+  color: #444;
+}
+
+.feedback-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 8px;
+}
+
+.scholar-name {
+  font-weight: 500;
+}
+
+.feedback-date {
+  color: #888;
+}
+
+.volunteer-feedback-filters {
+  display: flex;
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+}
+
+.volunteer-feedback-filters label {
+  margin-right: 8px;
+  font-weight: 500;
+  color: #444;
+}
+
+.volunteer-feedback-filters select {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: white;
+}
+
+.no-feedback-container {
+  text-align: center;
+  padding: 40px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  border: 1px dashed #ddd;
+  color: #666;
+}
+
+.volunteer-feedback-section {
+  margin-top: 30px;
+}
+
+.volunteer-feedback-section h2 {
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+  color: #333;
+}
+
+/* Update header styles to include toggle */
+.feedback-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+/* New styles for role-based feedback display */
+.feedback-sections {
+  margin-top: 30px;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  margin-bottom: 25px;
+  color: #2B3674;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.role-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.role-tab {
+  flex: 1;
+  min-width: 300px;
+}
+
+.role-tab h3 {
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 1.2rem;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.scholar-card {
+  border-left: 4px solid #4CAF50;
+}
+
+.volunteer-card {
+  border-left: 4px solid #FF3D00;
+}
+
+.events-feedback {
+  margin-bottom: 40px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 968px) {
+  .role-tabs {
+    flex-direction: column;
+  }
+  
+  .role-tab {
+    width: 100%;
+  }
+}
+
+/* Remove the view toggle styles that are no longer needed */
+/* You can remove the .feedback-view-toggle styles */
+
+/* Update the no-feedback-container to look better */
+.no-feedback-container {
+  text-align: center;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  border: 1px dashed #ddd;
+  color: #666;
+  margin: 10px 0 30px;
+}
+
+/* Role tabs and Scholar feedback tabs styling */
+.feedback-role-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.feedback-role-tabs button {
+  padding: 12px 30px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 500;
+  color: #666;
+  transition: all 0.2s ease;
+  min-width: 180px;
+  font-size: 1rem;
+}
+
+.feedback-role-tabs button.role-tab-active {
+  background-color: #FF3D00;
+  color: white;
+}
+
+.feedback-role-tabs button:hover:not(.role-tab-active) {
+  background-color: #f5f5f5;
+}
+
+.scholar-feedback-section {
+  margin-bottom: 30px;
+}
+
+/* Replace scholar feedback tabs with category styles */
+.scholar-feedback-category {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.scholar-feedback-category:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.category-title {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Remove the scholar-feedback-tabs styles */
+.scholar-feedback-tabs {
+  display: none;
+}
+
+/* Remove unused view toggle styles */
+.feedback-view-toggle {
+  display: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .feedback-role-tabs {
+    flex-direction: column;
+  }
+  
+  .feedback-role-tabs button {
+    width: 100%;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  
+  .scholar-feedback-tabs {
+    width: 95%;
+  }
+}

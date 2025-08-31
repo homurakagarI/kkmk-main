@@ -1,0 +1,482 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-contents {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  min-width: 400px;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-header h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  color: #242424;
+  margin: 0;
+  flex: 1;  /* Add this */
+  text-align: center;  /* Add this */
+}
+
+.close-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #ed0f0f;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: #f5f5f5;
+  padding: 0;
+  line-height: 1;
+  transition: background-color ease-in-out 0.5s;
+}
+
+.close-btn:hover {
+  background-color: #c7361f;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.close-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.detail-row {
+  display: flex;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.detail-row label {
+  font-weight: bold;
+  width: 150px;
+}
+
+/* Improved Scholar View Modal Styles */
+.details-section {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.details-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.details-grid {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.details-column {
+  flex: 1;
+}
+
+.detail-row {
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-row.full-width {
+  grid-column: 1 / -1;
+}
+
+.detail-row label {
+  font-weight: 500;
+  color: #666;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.detail-row span {
+  font-size: 1rem;
+  color: #333;
+  font-family: 'Poppins', sans-serif;
+  word-break: break-word;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.status-badge.active {
+  background-color: #e6f7e6;
+  color: #28a745;
+}
+
+.status-badge.inactive {
+  background-color: #f8d7da;
+  color: #dc3545;
+}
+
+.status-badge.pending {
+  background-color: #fff3cd;
+  color: #ffc107;
+}
+
+/* Add styling for the unified modal display */
+.detail-group {
+  margin-bottom: 1rem;
+}
+
+.detail-group label {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  color: #424242;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.detail-value {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  padding: 8px 12px;
+  background-color: #f8f8f8;
+  border-radius: 4px;
+  border: 1px solid #e0e0e0;
+  min-height: 40px;
+  box-sizing: border-box;
+  word-break: break-word;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.status-badge.active {
+  background-color: #e6f7e6;
+  color: #2e7d32;
+}
+
+.status-badge.inactive {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.status-badge.pending {
+  background-color: #fff8e1;
+  color: #f57f17;
+}
+
+/* Making the view modal match the form layout */
+.scholar-form .form-section:last-child {
+  margin-bottom: 20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .details-grid {
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .detail-row {
+    margin-bottom: 1rem;
+  }
+}
+
+/* Add these styles to your existing Modals.css file */
+
+/* Document Grid */
+.document-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 15px;
+}
+
+.document-item {
+  display: flex;
+  align-items: center;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 12px;
+  background-color: #f9f9f9;
+  transition: all 0.2s ease;
+}
+
+.document-item:hover {
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  border-color: #ccc;
+  background-color: #f0f0f0;
+}
+
+.document-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  margin-right: 12px;
+  color: #fff;
+  background-color: #5a6268;
+}
+
+.document-icon .material-icons {
+  font-size: 24px;
+}
+
+.document-details {
+  flex: 1;
+}
+
+.document-details h4 {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+}
+
+.document-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.document-actionss{
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.view-document-btn,
+.download-document-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-decoration: none;
+  display: inline-block;
+  border: 1px solid #ccc;
+}
+
+.view-document-btn {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.download-document-btn {
+  background-color: transparent;
+  color: #444;
+}
+
+.view-document-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.download-document-btn:hover {
+  background-color: #f0f0f0;
+}
+
+/* Document Preview Modal */
+.document-preview-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.document-preview-content {
+  background-color: #fff;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 900px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.document-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.document-preview-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #333;
+}
+
+.document-preview-body {
+  flex: 1;
+  overflow: auto;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.document-preview-image {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.document-preview-pdf {
+  width: 100%;
+  height: 70vh;
+  border: none;
+}
+
+.document-preview-unsupported {
+  text-align: center;
+  padding: 30px;
+}
+
+.document-preview-unsupported p {
+  margin-bottom: 15px;
+  color: #666;
+}
+
+.download-link {
+  color: #0066cc;
+  text-decoration: none;
+  padding: 8px 15px;
+  border: 1px solid #0066cc;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.download-link:hover {
+  background-color: #0066cc;
+  color: #fff;
+}
+
+.document-preview-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 15px 20px;
+  border-top: 1px solid #e0e0e0;
+  gap: 10px;
+}
+
+.download-button {
+  background-color: #0066cc;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.download-button:hover {
+  background-color: #0055b3;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .document-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+  
+  .document-preview-content {
+    width: 95%;
+    max-height: 95vh;
+  }
+  
+  .document-preview-pdf {
+    height: 60vh;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .document-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Add this to your CSS file, likely in Modals.css */
+.document-preview-top-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1100;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+}
+
+.document-preview-top-close:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: scale(1.1);
+}
+
+.document-preview-top-close .material-icons {
+  font-size: 24px;
+  color: #333;
+}
+
+.document-preview-content {
+  position: relative; /* Ensure positioned elements work inside this container */
+}

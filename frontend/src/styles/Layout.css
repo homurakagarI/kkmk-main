@@ -1,0 +1,3401 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, 
+body,
+#root {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative;
+}
+
+.home-container,
+.page-container,
+.app-container {
+  max-width: 100vw;
+  overflow-x: hidden;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+.home-container {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.banner-image {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.banner-image.loaded {
+  opacity: 1;
+}
+
+.content-section {
+  width: 100%;
+  padding: 20px;
+}
+
+/* Make sure containers take full width */
+.container, 
+.row, 
+.col {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.layout-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.editing-container {
+  width: 100%;
+}
+
+.edit-buttons {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+  
+  line-height: 2;
+}
+
+.save-button, .cancel-button {
+  padding: 8px 16px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-family: "Poppins";
+  font-weight: 500;
+}
+
+.save-button {
+  background-color: #EE3F24;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+.save-button:hover {
+  background-color: #d63a21;
+}
+
+.cancel-button {
+  background-color: #e0e0e0;
+  color: #242424;
+  transition: background-color 0.3s ease;
+}
+
+.cancel-button:hover {
+  background-color: #cccccc;
+}
+
+.input-expansion {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-top: 20px;
+  font-family: "Poppins";
+  resize: vertical;
+}
+
+.social-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.social-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.social-input img {
+  width: 24px;
+  height: 24px;
+}
+
+.social-input input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-family: "Poppins";
+  background: none;
+}
+
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.edit-button {
+
+  cursor: pointer;
+}
+
+.edit-button img {
+  width: 10px;
+  height: 10px;
+  transition: transform 0.3s ease;
+}
+
+.edit-button:hover img {
+  transform: scale(1.1);
+}
+
+@media screen and (max-width: 100%) {
+  .container,
+  .row,
+  .col {
+    max-width: 100vw;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+}
+
+.donation-form-container {
+  width: 100%;
+  padding: 2.5rem;
+
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.donation-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-main-fields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.form-dynamic-fields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.form-message-field {
+  width: 100%;
+}
+
+.form-message-field .form-groupss {
+  width: 100%;
+}
+
+.form-message-field textarea {
+  width: 100%;
+}
+
+@media screen and (max-width: 768px) {
+  .form-main-fields,
+  .form-dynamic-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-groupss:has(select[required]),
+.form-groupss:has(input[type="number"]) {
+  width: 100%;
+}
+
+/* Adjust spacing for conditional fields */
+.form-groupss + .form-groupss {
+  margin-top: 0;
+}
+
+.donation-form-container h2 {
+  font-family: "Poppins";
+  color: #242424;
+}
+
+.form-groupss {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 16px;
+}
+
+/* Make certain fields full width */
+.form-groupss:nth-child(5),
+.form-groupss:nth-child(6) {
+  grid-column: 1 / -1;
+}
+
+.form-groupss label {
+  font-weight: 600;
+  color: #242424;
+  font-size: 1.2em;
+  font-family: "Poppins";
+}
+
+.form-groupss input,
+.form-groupss select,
+.form-groupss textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  background: transparent;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  will-change: border-color, box-shadow;
+}
+
+.form-groupss textarea {
+  min-height: 100px;
+  resize: vertical;
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: "Poppins";
+  background: transparent;
+}
+
+.form-groupss option {
+  background: #FEF6E4;
+}
+
+.form-groupss input::placeholder,
+.form-groupss textarea::placeholder,
+.form-groupss select {
+  font-family: "Poppins", sans-serif;
+  color: #757575;
+}
+
+/* For Firefox */
+.form-groupss input::-moz-placeholder,
+.form-groupss textarea::-moz-placeholder {
+  font-family: "Poppins", sans-serif;
+  color: #757575;
+}
+
+/* For Chrome/Safari/Opera */
+.form-groupss input::-webkit-input-placeholder,
+.form-groupss textarea::-webkit-input-placeholder {
+  font-family: "Poppins", sans-serif;
+  color: #757575;
+}
+
+/* For Microsoft Edge */
+.form-groupss input::-ms-input-placeholder,
+.form-groupss textarea::-ms-input-placeholder {
+  font-family: "Poppins", sans-serif;
+  color: #757575;
+}
+
+/* Make message field always full width */
+.form-groupss:last-of-type,
+.form-groupss:has(textarea) {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+}
+
+/* Ensure proper grid layout for conditional fields */
+.form-groupss.frequency-field,
+.form-groupss.quantity-field {
+  grid-column: 1 / -1;
+  margin-bottom: 1rem;
+}
+
+/* Regular donation specific quantity field */
+.form-groupss:has(input[name="amount"]) {
+  grid-column: 1 / -1;
+}
+
+.submit-button {
+  grid-column: 1 / -1;
+  background-color: #f9d93a;
+  color: #242424;
+  padding: 1rem;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s ease;
+  will-change: transform, background-color;
+  width: 100%;
+  margin-top: 1rem;
+  font-family: "Poppins";
+}
+
+.submit-button:hover {
+  background-color: #e6c832;
+}
+
+.submit-button:active {
+  transform: scale(0.98);
+}
+
+.donation-note {
+  grid-column: 1 / -1;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #e7d9c54b;
+  border-left: 4px solid #f9d93a;
+  font-family: "Poppins";
+}
+
+/* Mobile responsiveness */
+@media screen and (max-width: 768px) {
+  .donation-form-container {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+
+  .donation-form {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group {
+    grid-column: 1 / -1;
+  }
+}
+
+.file-input-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.5rem;
+  width: 100%;
+}
+
+.selected-file {
+  display: inline-block;
+  color: #666;
+  font-size: 0.9em;
+  font-family: "Poppins";
+}
+
+
+.selected-file {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background-color: #f0f0f0;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: #333;
+}
+
+.selected-file span {
+  display: inline-block;
+  word-break: break-all;
+  font-family: "Poppins";
+}
+
+/* Custom file input styling */
+.file-input-container {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.file-input-container input[type="file"] {
+  opacity: 0;
+  width: 100%;
+  height: 45px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.file-input-container::after {
+  content: 'Choose File';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  color: #666;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  font-family: 'Poppins';
+  font-size: 14px;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.file-input-container:hover::after {
+  background: #d0ab26;
+  color: #ffffff;
+  border-color: #ffaf03;
+}
+
+/* Style for when file is selected */
+.file-input-container.has-file::after {
+  content: attr(data-file-name);
+  color: #333;
+  background: #e8f0fe;
+}
+
+/* Add icon to the input */
+.file-input-container::before {
+  content: '📎';
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Event Page */
+
+/* Carousel Container */
+.carousel {
+  max-width: 100%;
+  height: 500px;
+  overflow: hidden;
+}
+
+/* Carousel Images */
+.carousel .carousel-item img {
+  width: 100%;
+  height: 500px; 
+  object-fit: cover;
+}
+
+.hero .volunteer-btn:hover {
+  background-color: grey;
+}
+
+/* Featured Events */
+.featured-events {
+  padding: 20px;
+  background-color: #fef6e4;
+}
+
+.featured-events-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+}
+
+.event-card h4 {
+  font-size: 16px; 
+  font-weight: bold;
+  font-family: "Poppins"; 
+  margin-top: 12px;
+}
+
+.event-card p {
+  font-family: "Poppins"; 
+  font-size: 14px; 
+  margin: 4px 0;
+  text-align: center;
+}
+
+.event-image {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.event-progress {
+  margin-top: 20px;
+}
+
+.event-content p {
+  font-size: 0.9rem;
+  margin: 5px 0;
+  color: #555;
+}
+
+.event-content {
+  padding: 10px;
+  text-align: center;
+}
+
+.event-content .event-date,
+.event-content .event-time,
+.event-content .event-location {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.85rem;
+}
+
+.event-content .event-date {
+  color: #2b5f97;
+}
+
+.progress-bar-container {
+  width: 70%;
+  height: 25px;
+  background-color: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: #28a745;
+}
+
+.progress-percentage {
+  font-size: 12px; 
+  color: #fff; 
+  padding: 0 4px; 
+}
+
+.volunteer-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 1.5rem;
+  background-color: #fef6e4;
+}
+
+.volunteer-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 15px 30px;
+  font-size: 1.2em;
+  width: 30%;
+  font-weight: bold;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+
+.volunteer-button.time {
+  background-color: #ff4500; 
+}
+
+.volunteer-button.treasure {
+  background-color: #6d4c41;
+}
+
+.volunteer-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: skewX(-45deg);
+  transition: left 0.5s ease;
+  z-index: 0;
+}
+
+.volunteer-button:hover::before {
+  left: 100%;
+}
+
+.volunteer-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+.volunteer-button span {
+  position: relative;
+  z-index: 1;
+  font-family: "Poppins";
+  font-weight: 500;
+}
+
+.volunteer-button:active {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* EventDetails */
+.event-details-container {
+  width: 80%;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.event-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f7f1e3;
+  border-radius: 12px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  border-radius: 8px;
+}
+
+.event-title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin: 0;
+  color: #242424;
+  font-family: "Poppins";
+}
+
+.organization-logo {
+  width: 300px;
+  height: 50px;
+}
+
+.event-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.event-image-container {
+  flex: 3;
+  max-height: 500px;
+  overflow: hidden;
+}
+
+.event-image2 {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.event-date-type {
+  text-align: center;
+  font-family: "Poppins";
+}
+
+.event-details-card {
+  flex: 1;
+  padding: 20px;
+  border: 1px solid #ddd;;
+  background-color: #f7f1e3;
+  border-radius: 12px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+}
+
+.event-details-card p {
+  font-family: "Poppins";
+}
+
+.event-details-card-details{
+  flex: 1;
+  padding: 20px;
+  border: 1px solid #ddd;;
+  background-color: #f7f1e3;
+  border-radius: 12px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  height: fit-content;
+  font-family: "Poppins";
+  
+}
+.event-details-info-side {
+  font-family: "Poppins";
+  text-align: left;
+}
+
+
+
+.goal-progress-container {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 10px; 
+}
+
+.progress-bar-container {
+  background: #06ff00;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 20px;
+  width: 150px; 
+  margin: 5px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #28a745;
+  text-align: center;
+  color: white;
+  font-size: 0.8rem;
+  line-height: 20px;
+  transition: width 0.3s ease;
+}
+
+.volunteer-button2 {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background-color: #ff4500;
+  color: white;
+  font-family: "Poppins";
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  margin-top: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.volunteer-button2:hover {
+  background-color: #ff6347;
+}
+
+.event-description {
+  margin-top: 20px;
+  width: 71%;
+  padding: 20px;
+  border: 1px solid #ddd;;
+  background-color: #f7f1e3;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+}
+.event-description h3 {
+  font-family: "Poppins";
+  font-weight: 600;
+  margin-bottom: 2rem;
+}
+.event-description p {
+  font-family: "Poppins";
+  font-weight: 400;
+  line-height: 2rem;
+  text-align: justify;
+  text-justify: inter-word;
+
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+
+  width: 100%;
+  grid-column: 1 / -1; /* Make row span full width */
+}
+
+.half-width {
+  flex: 1;
+  min-width: 0; /* This helps prevent overflow */
+}
+
+.form-groupss.half-width input,
+.form-groupss.half-width select {
+  width: 100%;
+}
+
+.form-groupss.half-width {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.form-groupss.half-width input[type="number"] {
+  font-size: 1rem;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  width: 100%;
+  font-family: "Poppins";
+}
+
+
+
+.form-groupss.half-width small {
+  display: block;
+  color: #666;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  font-family: "Poppins";
+}
+
+/* Style for amount input when in focus */
+.form-groupss.half-width input[type="number"]:focus {
+  outline: none;
+  border-color: #ff4015;
+  box-shadow: 0 0 0 2px rgba(255, 64, 21, 0.1);
+}
+
+
+
+/* Form input standardization */
+.form-groupss input,
+.form-groupss select,
+.form-groupss .file-input-container {
+  height: 45px;  /* Standardize height */
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: "Poppins";
+  box-sizing: border-box;
+}
+
+/* Specific adjustments for file input container */
+.file-input-container {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Make sure number inputs match others */
+.form-groupss input[type="number"] {
+  height: 45px;
+  -moz-appearance: textfield; /* Firefox */
+}
+
+/* Remove number input arrows */
+.form-groupss input[type="number"]::-webkit-outer-spin-button,
+.form-groupss input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.report-card-section {
+  margin: 10px 0;
+  text-align: center;
+  width: 100%;
+  padding: 10px;
+  background-color: #f7f1e3;
+  border-radius: 8px;
+}
+
+.report-card-button {
+  background-color: #4CAF50;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+  width: 100%;
+  max-width: 300px;
+  font-family: "Poppins";
+}
+
+.report-card-button:hover {
+  background-color: #45a049;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.report-card-popup {
+  max-width: 800px;
+  width: 90%;
+}
+
+.report-card-upload-container {
+  display: flex;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.report-card-side {
+  flex: 1;
+  text-align: center;
+}
+
+.report-card-side h3 {
+  margin-bottom: 10px;
+  font-family: "Poppins";
+  color: #242424;
+}
+
+.report-card-upload-box {
+  border: 2px dashed #ccc;
+  border-radius: 8px;
+  padding: 20px;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.3s;
+  background-color: #f5f5f5;
+}
+
+.report-card-upload-box:hover {
+  background-color: #e8e8e8;
+}
+
+.report-card-preview {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.report-card-preview img {
+  max-width: 100%;
+  max-height: 150px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.report-card-preview button {
+  padding: 6px 12px;
+  background-color: #ff4444;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: "Poppins";
+  transition: background-color 0.3s;
+}
+
+.report-card-preview button:hover {
+  background-color: #cc0000;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #666;
+}
+
+.upload-placeholder p {
+  margin: 0;
+  font-family: "Poppins";
+}
+
+.view-progress-button {
+  background-color: #2196F3;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s;
+  width: 100%;
+  max-width: 300px;
+  font-family: "Poppins";
+}
+
+.view-progress-button:hover {
+  background-color: #1976D2;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* ...existing styles... */
+
+.remarks-section {
+  margin-top: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.remarks-section h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2em;
+  color: #2d3748;
+  margin-bottom: 15px;
+}
+
+.remark-card {
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 6px;
+  border-left: 4px solid #4299e1;
+}
+
+.remark-text {
+  font-size: 1.1em;
+  color: #2d3748;
+  margin-bottom: 12px;
+}
+
+.scheduled-visit {
+  color: #4a5568;
+  margin-bottom: 8px;
+}
+
+.remark-timestamp {
+  font-size: 0.9em;
+  color: #718096;
+  margin-bottom: 8px;
+}
+
+.verification-status {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+.verification-status.verified {
+  background-color: #48bb78;
+  color: white;
+}
+
+.verification-status.pending {
+  background-color: #ed8936;
+  color: white;
+}
+
+/* ...rest of existing styles... */
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  z-index: 1000;
+  padding: 20px;
+
+  pointer-events: all;
+}
+
+.popup {
+  padding: 30px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  margin: auto;
+  margin-top: calc(var(--scroll-y, 0px) + 100px);
+  pointer-events: all;
+}
+
+/* Event Feedback Modal Styles */
+.feedback-popup {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  max-width: 500px;
+  width: 90%;
+  margin: 20px auto;
+  position: absolute; /* Add this */
+}
+
+.feedback-popup h2 {
+  color: #242424;
+  font-family: "Poppins";
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.feedback-popup p {
+  color: #666;
+  font-family: "Poppins";
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.rating-container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.star-icon {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.star-icon:hover {
+  transform: scale(1.2);
+}
+
+.feedback-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: "Poppins";
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  resize: vertical;
+  transition: border-color 0.3s ease;
+}
+
+.feedback-textarea:focus {
+  outline: none;
+  border-color: #4CAF50;
+  box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.1);
+}
+
+.feedback-submit-button {
+  background-color: #4CAF50;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-family: "Poppins";
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.feedback-submit-button:hover {
+  background-color: #45a049;
+  transform: translateY(-2px);
+}
+
+.feedback-submit-button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.popup-overlay.feedback {
+  background-color: rgba(0, 0, 0, 0.7);
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  z-index: 1000;
+  padding: 20px;
+  overflow-y: scroll;
+}
+
+.feedback-popup {
+  background: white;
+  padding: 35px;
+  border-radius: 8px;
+  position: relative;
+  margin: auto;
+  margin-top: calc(var(--scroll-y, 0px) + 100px);
+  width: 90%;
+  max-width: 500px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 24px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: #666;
+  transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+  color: #242424;
+}
+
+.feedback-close {
+  position: absolute;
+  top: 10px;           /* Adjust these values */
+  right: 10px;         /* to position the button */
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #666;
+  transition: color 0.3s ease;
+  z-index: 1;          /* Add this */
+  width: 30px;         /* Add fixed width */
+  height: 30px;        /* Add fixed height */
+  display: flex;       /* Center the × symbol */
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;  /* Make it circular */
+}
+
+.feedback-close:hover {
+  color: #242424;
+  background-color: rgba(0, 0, 0, 0.05); /* Add subtle background on hover */
+}
+
+/* Animation for stars */
+@keyframes starPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.star-icon.selected {
+  animation: starPop 0.3s ease;
+  color: #ffc107;
+}
+
+/* Add these styles to Layout.css */
+
+.payment-method-tabs {
+  display: flex;
+  margin-bottom: 15px;
+  justify-content: center;
+}
+
+.payment-tab {
+  padding: 8px 15px;
+  background-color: #f5f5f5;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  margin-right: 10px;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  text-align: center;
+  user-select: none;
+}
+
+.payment-tab:hover {
+  background-color: #e9e9e9;
+}
+
+.payment-tab.active {
+  background-color: #FED301;
+  border-color: #FED301;
+  color: #333;
+}
+
+.payment-tab-gcash, .payment-tab-bank {
+  min-width: 120px;
+}
+
+.payment-details {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.payment-details h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.payment-details p {
+  margin: 5px 0;
+}
+
+.gcash-details, .bank-details {
+  line-height: 1.5;
+}
+
+/* Add these new styles */
+.quantity-unit-container {
+  margin-bottom: 1.5rem;
+}
+
+.quantity-input-group {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.quantity-input {
+  flex: 2;
+}
+
+.unit-select {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  background-color: white;
+}
+
+.add-to-cart-btn {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  background-color: #ff4015;
+  color: white;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #df3812;
+}
+
+.cart-summary {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #f8fafc;
+  border-radius: 0.5rem;
+  border: 1px solid #e2e8f0;
+}
+
+.cart-summary h3 {
+  margin-bottom: 1rem;
+  color: #1a1a1a;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.remove-item-btn {
+  padding: 0.25rem 0.5rem;
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.remove-item-btn:hover {
+  background-color: #dc2626;
+}
+
+/* ...rest of existing styles... */
+
+/* ... existing styles ... */
+
+.unit-select {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-family: "Poppins";
+  background-color: white;
+  cursor: pointer;
+  min-width: 120px;
+}
+
+.unit-select:focus {
+  outline: none;
+  border-color: #EE3F24;
+  box-shadow: 0 0 0 2px rgba(238, 63, 36, 0.1);
+}
+
+.quantity-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.quantity-input {
+  flex: 2;
+  padding: 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-family: "Poppins";
+}
+
+/* ... rest of existing styles ... */
+
+/* ... rest of existing styles ... */
+
+/* Add these styles for the distribution verification buttons */
+.verification-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.verify-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.verify-button:hover {
+  opacity: 0.9;
+}
+
+.verify-button.received {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.verify-button.not-received {
+  background-color: #f44336;
+  color: white;
+}
+
+.verification-status {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.verification-status.received {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.verification-status.not_received {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.verification-message {
+  margin-top: 5px;
+  font-style: italic;
+}
+
+/* ... rest of existing styles ... */
+
+/* ...rest of existing styles... */
+
+.cart-item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.item-name {
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.item-quantity {
+  color: #4b5563;
+  font-size: 0.875rem;
+}
+
+.item-category {
+  color: #6b7280;
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+/* ...rest of existing styles... */
+
+/* ...existing styles... */
+
+.sub-quantity-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.sub-quantity-input {
+  flex: 2;
+  padding: 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-family: "Poppins";
+}
+
+.sub-unit-select {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-family: "Poppins";
+  background-color: white;
+  min-width: 120px;
+}
+
+.add-quantity-btn {
+  padding: 0.75rem;
+  background-color: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 40px;
+  font-size: 1.25rem;
+}
+
+.add-quantity-btn:hover {
+  background-color: #16a34a;
+}
+
+.item-quantities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sub-quantity {
+  background-color: #f1f5f9;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  color: #475569;
+}
+
+/* ...rest of existing styles... */
+
+/* ...existing styles... */
+
+.frequency-select {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-family: "Poppins";
+  background-color: white;
+  min-width: 120px;
+}
+
+.item-frequency {
+  color: #4b5563;
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+/* Update quantity-input-group to accommodate three elements */
+.quantity-input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.quantity-input {
+  flex: 2;
+  min-width: 100px;
+}
+
+.unit-select,
+.frequency-select {
+  flex: 1;
+  min-width: 120px;
+}
+
+/* ...rest of existing styles... */
+
+/* ...existing styles... */
+
+.submit-cart-button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+  background-color: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 0.375rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-cart-button:hover {
+  background-color: #16a34a;
+}
+
+.submit-cart-button:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* ...rest of existing styles... */
+
+.cart-actions {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.add-donation-btn {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #22c55e;
+  color: white;
+  border: none;
+  border-radius: 0.375rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-donation-btn:hover {
+  background-color: #16a34a;
+}
+
+.add-donation-btn:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* ...existing code... */
+
+.email-caution {
+  color: #666;
+  font-size: 0.8rem;
+  margin-top: 4px;
+  display: block;
+  font-style: italic;
+  font-family: "Poppins";
+}
+
+/* ...existing code... */
+
+.contact-number-group {
+  margin-bottom: 2rem;
+  width: 100%;
+  grid-column: 1 / -1;
+}
+
+.contact-number-input {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  width: 100%;
+  min-height: 60px; /* Increased height */
+}
+
+.country-select {
+  width: 25%; /* Reduced from 35% to 25% */
+  min-width: 120px; /* Reduced from 140px */
+  max-width: 140px; /* Added max-width to control size */
+  padding: 0.75rem 1rem;
+  border: 2px solid #ddd; /* Thicker border */
+  border-radius: 8px; /* Increased border radius */
+  font-family: "Poppins";
+  background-color: white;
+  font-size: 1rem; /* Slightly reduced font size */
+  color: #333;
+  height: 60px; /* Increased height */
+  cursor: pointer;
+}
+
+.country-select:focus {
+  outline: none;
+  border-color: #ff4015;
+  box-shadow: 0 0 0 2px rgba(255, 64, 21, 0.1);
+}
+
+.phone-input {
+  flex: 1;
+  padding: 0.75rem 1.5rem; /* Increased padding */
+  border: 2px solid #ddd; /* Thicker border */
+  border-radius: 8px; /* Increased border radius */
+  font-family: "Poppins";
+  font-size: 1.2rem; /* Larger font */
+  height: 60px; /* Increased height */
+  letter-spacing: 1px; /* Better number spacing */
+  min-width: 300px; /* Increased from 280px */
+  width: 75%; /* Added to take up more space */
+}
+
+.phone-input:focus {
+  outline: none;
+  border-color: #ff4015;
+  box-shadow: 0 0 0 2px rgba(255, 64, 21, 0.1);
+}
+
+.format-hint {
+  color: #666;
+  font-size: 1rem; /* Increased font size */
+  font-style: italic;
+  margin-top: 0.5rem;
+  font-family: "Poppins";
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 0.5rem;
+}
+
+.format-hint i {
+  color: #999;
+  font-size: 1.2rem;
+}
+
+@media screen and (max-width: 768px) {
+  .contact-number-input {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .country-select,
+  .phone-input {
+    width: 100%;
+    min-width: 100%;
+  }
+}
+
+/* ...existing code... */
+
+/* Add these new styles for the report card renewal indicator */
+.renewal-indicator {
+  font-size: 0.85em;
+  margin-left: 5px;
+  font-weight: bold;
+  color: #fff;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(238, 63, 36, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(238, 63, 36, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(238, 63, 36, 0);
+  }
+}
+
+.report-card-button {
+  padding: 12px 20px;
+  background-color: #EE3F24;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.report-card-button:hover {
+  background-color: #d42e13;
+  transform: translateY(-2px);
+}
+
+.view-progress-button {
+  padding: 12px 20px;
+  background-color: #4285F4;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 20px;
+}
+
+.view-progress-button:hover {
+  background-color: #2b68cc;
+  transform: translateY(-2px);
+}
+
+/* ...existing code... */
+
+/* Base styles with theme variables */
+:root {
+  --primary-color: #4CAF50;
+  --secondary-color: #2c5282;
+  --primary-hover: #45a049;
+  --secondary-hover: #234676;
+}
+
+/* Existing styles... */
+
+.Profile-container {
+  /* ... existing styles ... */
+  background-color: var(--background-light);
+}
+
+.button, 
+.submit-button-report,
+.view-progress-button,
+.report-card-button,
+.location-button,
+.browse-events-button,
+.browse-scholars-button {
+  background-color: var(--primary-color) !important;
+  color: white;
+}
+
+.button:hover,
+.submit-button-report:hover,
+.view-progress-button:hover,
+.report-card-button:hover,
+.location-button:hover,
+.browse-events-button:hover,
+.browse-scholars-button:hover {
+  background-color: var(--primary-hover) !important;
+}
+
+.save-button-intro,
+.save-button-knowas,
+.save-button-socials {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.save-button-intro:hover,
+.save-button-knowas:hover,
+.save-button-socials:hover {
+  background-color: var(--primary-hover);
+}
+
+h1, h2, h3 {
+  color: var(--secondary-color);
+}
+
+.profile-text h1 {
+  color: var(--text-primary);
+}
+
+.event-tab-button.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+/* ... rest of existing styles ... */
+
+/* Update container styles with theme variables */
+.Profile-container {
+  background-color: var(--background-light);
+}
+
+.container-info {
+  background-color: var(--background-light);
+  border: 1px solid var(--border-color);
+}
+
+.event-details-card,
+.event-details-card-details,
+.event-details-info-side,
+.report-card-section,
+.event-description {
+  background-color: var(--background-light);
+  border-color: var(--border-color);
+}
+
+.donation-form-container,
+.event-header,
+.event-details-card,
+.event-details-card-details,
+.feedback-popup,
+.popup,
+.remarks-section,
+.remark-card {
+  background-color: var(--background-light);
+  border-color: var(--border-color);
+}
+
+.scholar-distributions-container,
+.distribution-item,
+.scholar-card {
+  background-color: var(--background-light);
+  border-color: var(--border-color);
+}
+
+/* Update text colors */
+.event-title,
+.event-details-info-side,
+.feedback-popup h2,
+.remarks-section h1,
+.distribution-header h3 {
+  color: var(--secondary-color);
+}
+
+/* Update hover effects */
+.event-card:hover,
+.scholar-card:hover,
+.distribution-item:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Update form element styles */
+.form-groupss input,
+.form-groupss select,
+.form-groupss textarea,
+.feedback-textarea {
+  border-color: var(--border-color);
+}
+
+.form-groupss input:focus,
+.form-groupss select:focus,
+.form-groupss textarea:focus,
+.feedback-textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(var(--primary-color-rgb), 0.1);
+}
+
+/* ... rest of existing code ... */
+
+/* Add theme variables for content areas */
+.container-info {
+  background-color: var(--background-light);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.information {
+  background-color: var(--background-light);
+  padding: 35px;
+  border-radius: 8px;
+}
+
+.Profile-container {
+  background-color: var(--background-light);
+}
+
+/* Theme all content cards and sections */
+.event-details-card,
+.event-details-card-details,
+.report-card-section,
+.event-description,
+.scholar-distributions-container,
+.distribution-item,
+.feedback-popup,
+.popup,
+.scholar-card,
+.event-card,
+.donation-form-container {
+  background-color: var(--background-light);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Update theme colors for headings */
+.information h1,
+.event-title,
+.distributions-header,
+.my-scholars-header {
+  color: var(--secondary-color);
+}
+
+/* Update theme colors for buttons */
+.save-button-intro,
+.save-button-knowas,
+.save-button-socials,
+.report-card-button,
+.view-progress-button,
+.location-button,
+.feedback-submit-button {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.save-button-intro:hover,
+.save-button-knowas:hover,
+.save-button-socials:hover,
+.report-card-button:hover,
+.view-progress-button:hover,
+.location-button:hover,
+.feedback-submit-button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Theme the edit buttons and input fields */
+.edit-buttons button,
+input[type="text"],
+input[type="url"],
+textarea,
+select {
+  border-color: var(--border-color);
+}
+
+input[type="text"]:focus,
+input[type="url"]:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(var(--primary-color-rgb), 0.1);
+}
+
+/* ... rest of existing code ... */
+
+/* Add these styles to your existing CSS file */
+
+/* FAQ Section Styling */
+.faq-section {
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.faq-section h2 {
+  color: #ffbb00;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.faq-category {
+  margin-bottom: 2rem;
+}
+
+.faq-category h3 {
+  color: #ffbb00;
+  border-bottom: 2px solid #004aad;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.faq-item {
+  margin-bottom: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Add a special style for linked FAQ items */
+.faq-item:target {
+  border-color: #ffbb00;
+  box-shadow: 0 0 10px rgba(0, 74, 173, 0.2);
+  scroll-margin-top: 100px; /* Space for fixed headers */
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: #f9f9f9;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.faq-question:hover {
+  background-color: #f0f0f0;
+}
+
+.faq-question.active {
+  background-color: #e6f0ff;
+}
+
+.faq-question h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.faq-answer {
+  padding: 1rem;
+  background-color: #fff;
+  border-top: 1px solid #e0e0e0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out;
+  will-change: max-height;
+}
+
+.faq-answer p {
+  margin-top: 0;
+  color: #444;
+}
+
+.faq-answer ul, .faq-answer ol {
+  margin-left: 1.5rem;
+  color: #444;
+}
+
+.faq-answer li {
+  margin-bottom: 0.5rem;
+}
+
+/* Updated FAQ Section Styling - Minimal with fixed width dropdowns */
+.faq-section.minimal {
+  margin-top: 2rem;
+  padding: 1rem;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.faq-section.minimal h2 {
+  color: #242424;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.faq-section.minimal .faq-category {
+  margin-bottom: 2rem;
+}
+
+.faq-section.minimal .faq-category h3 {
+  color: #f3b509;
+  border-bottom: 2px solid #ca9709;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.faq-section.minimal .faq-item {
+  margin-bottom: 1rem;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+/* Add a special style for linked FAQ items */
+.faq-section.minimal .faq-item:target {
+  border-left: 4px solid #004aad;
+  padding-left: 1rem;
+  scroll-margin-top: 120px; /* Space for fixed headers */
+}
+
+.faq-section.minimal .faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: rgba(0, 0, 0, 0.03); /* Very subtle background */
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.faq-section.minimal .faq-question:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.faq-section.minimal .faq-question.active {
+  background-color: rgba(0, 74, 173, 0.08);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.faq-section.minimal .faq-question h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #333;
+  font-weight: 500;
+}
+
+.faq-section.minimal .faq-answer {
+  padding: 1.5rem 1rem;
+  background-color: rgba(0, 0, 0, 0.02);
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+/* Fixed width for FAQ answers */
+.faq-section.minimal .faq-answer.fixed-width {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-section.minimal .faq-answer p {
+  margin-top: 0;
+  color: #444;
+  line-height: 1.6;
+}
+
+.faq-section.minimal .faq-answer ul, 
+.faq-section.minimal .faq-answer ol {
+  margin-left: 1.5rem;
+  color: #444;
+  padding-bottom: 0.5rem;
+}
+
+.faq-section.minimal .faq-answer li {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+/* Add smooth transitions */
+.faq-section.minimal .faq-answer {
+  transition: all 0.3s ease;
+}
+
+/* Icon styling */
+.faq-section.minimal .faq-question svg {
+  color: #004aad;
+  font-size: 1rem;
+}
+
+/* ...rest of existing code... */
+
+/* ...existing code... */
+
+.scholar-distributions-container {
+  margin: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.distributions-header {
+  color: #333;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.distributions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.distribution-item {
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #f9f9f9;
+}
+
+.distribution-details h3 {
+  color: #2c5282;
+  margin-bottom: 10px;
+}
+
+.verification-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.verify-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.verify-button.received {
+  background-color: #48bb78;
+  color: white;
+}
+
+.verify-button.not-received {
+  background-color: #f56565;
+  color: white;
+}
+
+.verification-status {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.verification-status.received {
+  background-color: #c6f6d5;
+  color: #22543d;
+}
+
+.verification-status.not_received {
+  background-color: #fed7d7;
+  color: #742a2a;
+}
+
+.verification-status p {
+  margin: 5px 0;
+  font-family: "Poppins";
+}
+
+.verification-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.verify-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  font-family: "Poppins";
+  transition: all 0.2s;
+}
+
+.verify-button.received {
+  background-color: #48bb78;
+  color: white;
+}
+
+.verify-button.not-received {
+  background-color: #f56565;
+  color: white;
+}
+
+.verify-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ...existing code... */
+
+/* Distribution verification styles */
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-left: 10px;
+}
+
+.status-badge.pending {
+  background-color: #f0b429;
+  color: white;
+}
+
+.status-badge.received {
+  background-color: #48bb78;
+  color: white;
+}
+
+.status-badge.not_received {
+  background-color: #f56565;
+  color: white;
+}
+
+.verification-message {
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #f7f7f7;
+  border-radius: 4px;
+  font-style: italic;
+}
+
+/* ...existing code... */
+
+/* Distribution verification styles */
+.verification-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.verify-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  font-family: "Poppins";
+  transition: all 0.2s;
+}
+
+.verify-button.received {
+  background-color: #48bb78;
+  color: white;
+}
+
+.verify-button.not-received {
+  background-color: #f56565;
+  color: white;
+}
+
+.verify-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.verification-status {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.verification-status.received {
+  background-color: #c6f6d5;
+  color: #22543d;
+}
+
+.verification-status.not_received {
+  background-color: #fed7d7;
+  color: #742a2a;
+}
+
+/* ...existing code... */
+
+/* ...existing code... */
+
+/* Scholar Verification Button Styles */
+.distribution-verification {
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: #f7f7f7;
+}
+
+.verification-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.verify-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-family: "Poppins";
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.verify-button.received {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.verify-button.received:hover {
+  background-color: #45a049;
+}
+
+.verify-button.not-received {
+  background-color: #f44336;
+  color: white;
+}
+
+.verify-button.not-received:hover {
+  background-color: #da190b;
+}
+
+.verification-status {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 6px;
+  font-family: "Poppins";
+}
+
+.verification-status.received {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #a5d6a7;
+}
+
+.verification-status.not_received {
+  background-color: #ffebee;
+  color: #c62828;
+  border: 1px solid #ef9a9a;
+}
+
+.verification-status .status-text {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.verification-status .verification-date {
+  font-size: 0.9em;
+  color: #666;
+}
+
+.verification-message {
+  font-style: italic;
+  margin-top: 5px;
+  color: #666;
+}
+
+/* ...existing code... */
+
+/* ...existing code... */
+
+/* ...existing code... */
+
+.distribution-verification {
+  margin-top: 15px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.verification-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.verify-button {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  font-family: "Poppins";
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 150px; /* Add minimum width */
+  pointer-events: auto; /* Ensure clicks are registered */
+}
+
+.verify-button.received {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.verify-button.received:hover {
+  background-color: #45a049;
+  transform: translateY(-2px);
+}
+
+.verify-button.not-received {
+  background-color: #f44336;
+  color: white;
+}
+
+.verify-button.not-received:hover {
+  background-color: #da190b;
+  transform: translateY(-2px);
+}
+
+.verification-status {
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 8px;
+  font-family: "Poppins";
+}
+
+.verification-status.received {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #a5d6a7;
+}
+
+.verification-status.not_received {
+  background-color: #ffebee;
+  color: #c62828;
+  border: 1px solid #ef9a9a;
+}
+
+.verification-status .status-text {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.verification-status .verification-date {
+  font-size: 0.9em;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.verification-status .verification-message {
+  font-style: italic;
+  color: #666;
+  padding: 8px;
+  background-color: rgba(0, 0, 0, 0.03);
+  border-radius: 4px;
+  margin-top: 8px;
+}
+
+/* ...existing code... */
+
+/* Add these styles to your existing Layout.css file */
+
+/* Event Tabs */
+.event-tabs {
+  margin-top: 20px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.event-tabs .nav-link {
+  color: #555;
+  font-weight: 600;
+  padding: 12px 20px;
+  border: none;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.event-tabs .nav-link.active {
+  color: #007bff;
+  border-bottom: 3px solid #007bff;
+  background: transparent;
+}
+
+.event-tabs .nav-link:hover {
+  color: #007bff;
+  background: rgba(0, 123, 255, 0.05);
+}
+
+/* Past Events */
+.past-events-container {
+  padding: 20px 0;
+}
+
+.past-events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.past-event-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.past-event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.past-event-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.past-event-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.past-event-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #28a745;
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.past-event-content {
+  padding: 25px;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.past-event-content h3 {
+  margin-top: 0;
+  font-size: 1.6rem;
+  color: #242424;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 5px;
+}
+
+.past-event-date, .past-event-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 5px;
+}
+
+.past-event-date svg, .past-event-location svg {
+  color: #EE3F24;
+  font-size: 1.1rem;
+}
+
+.past-event-metrics {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.past-event-metrics:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0 10px;
+}
+
+.metric-icon {
+  font-size: 2.2rem;
+  color: #EE3F24;
+  opacity: 0.9;
+}
+
+.metric-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.metric-value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #333;
+  line-height: 1;
+}
+
+.metric-label {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.past-event-success-message {
+  margin: 5px 0 20px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #444;
+  background-color: rgba(238, 63, 36, 0.05);
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #EE3F24;
+}
+
+.view-details-btn {
+  display: inline-block;
+  background: #EE3F24;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  align-self: flex-start;
+  box-shadow: 0 2px 5px rgba(238, 63, 36, 0.3);
+}
+
+.view-details-btn:hover {
+  background: #d42e13;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(238, 63, 36, 0.4);
+}
+
+/* Responsive styles for past events */
+@media (min-width: 768px) {
+  .past-event-card {
+    flex-direction: row;
+    max-height: 280px; /* Increased height a bit */
+  }
+  
+  .past-event-image {
+    width: 40%;
+    height: 100%;
+  }
+  
+  .past-event-content {
+    width: 60%;
+    overflow-y: auto; /* Allow scrolling if content is too long */
+    max-height: 280px;
+  }
+  
+  .past-event-metrics {
+    margin: 10px 0;
+    padding: 15px;
+  }
+  
+  .metric-icon {
+    font-size: 2rem;
+  }
+  
+  .metric-value {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .past-event-content {
+    padding: 20px;
+  }
+  
+  .past-event-content h3 {
+    font-size: 1.4rem;
+  }
+  
+  .past-event-metrics {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+  
+  .metric {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  
+  .past-event-success-message {
+    font-size: 0.95rem;
+    padding: 12px;
+  }
+  
+  .view-details-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Additional styling for the past events badge */
+.past-event-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: linear-gradient(135deg, #EE3F24 0%, #d42e13 100%);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.past-event-badge svg {
+  font-size: 1rem;
+}
+
+/* Enhance the hover effect on past event cards */
+.past-event-card {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.past-event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border-color: rgba(238, 63, 36, 0.2);
+}
+
+/* Enhanced Events Section */
+.events-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 30px 40px; /* Increased horizontal padding */
+  position: relative;
+}
+
+/* Past Event Feedback Styling */
+.past-event-feedback {
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 10px;
+}
+
+.past-event-feedback h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 12px;
+  font-family: "Poppins", sans-serif;
+  position: relative;
+  padding-left: 22px;
+}
+
+.past-event-feedback h4:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -10px;
+  font-size: 2.5rem;
+  color: #EE3F24;
+  opacity: 0.6;
+  font-family: serif;
+}
+
+.feedback-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feedback-item {
+  background-color: white;
+  border-radius: 6px;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  border-left: 3px solid #EE3F24;
+}
+
+.feedback-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.feedback-author {
+  font-weight: 600;
+  color: #242424;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+}
+
+.feedback-stars {
+  color: #aaa;
+  font-size: 1rem;
+  letter-spacing: 2px;
+}
+
+.feedback-stars .star.filled {
+  color: #ffc107;
+}
+
+.feedback-comment {
+  font-style: italic;
+  margin: 0;
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.4;
+  font-family: "Poppins", sans-serif;
+}
+
+.no-feedback {
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 10px;
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+}
+
+/* Adjust past event content for feedback */
+.past-event-content {
+  padding: 25px;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Adjust feedback for small screens */
+@media (max-width: 767px) {
+  .feedback-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  
+  .feedback-stars {
+    font-size: 0.9rem;
+  }
+  
+  .past-event-feedback h4 {
+    font-size: 1rem;
+  }
+}
+
+/* Add to existing CSS */
+
+/* Banner image loading optimization */
+.banner-image {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.banner-image.loaded {
+  opacity: 1;
+}
+
+/* Smooth tab transitions */
+.tab-content {
+  transition: opacity 0.3s ease-in-out;
+}
+
+.tab-content.fade-in {
+  opacity: 1;
+}
+
+.tab-content.fade-out {
+  opacity: 0;
+}
+
+/* Optimize image loading */
+img {
+  will-change: transform, opacity;
+}
+
+/* Smooth FAQ transitions */
+.faq-answer {
+  overflow: hidden;
+  transition: max-height 0.3s ease-in-out;
+}
+
+/* Optimize performance for animations */
+.partner-section,
+.sponsor-container,
+.donate-container,
+.volunteer-container {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Add loading placeholder styles */
+.loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.loading::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  animation: loading-shimmer 1.5s infinite;
+}
+
+@keyframes loading-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Optimize tab button interactions */
+.tab-button {
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  will-change: transform, background-color;
+}
+
+.tab-button:active {
+  transform: scale(0.98);
+}
+
+/* Optimize form interactions */
+.form-groupss input,
+.form-groupss select,
+.form-groupss textarea {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  will-change: border-color, box-shadow;
+}
+
+/* Add smooth hover effects */
+.partner-icon,
+.donate-picture img,
+.volunteer-picture img {
+  transition: transform 0.3s ease;
+}
+
+.partner-icon:hover,
+.donate-picture img:hover,
+.volunteer-picture img:hover {
+  transform: scale(1.02);
+}
+
+/* Optimize FAQ animations */
+.faq-question {
+  transition: background-color 0.2s ease;
+  will-change: background-color;
+}
+
+.faq-answer {
+  transition: max-height 0.3s ease-in-out;
+  will-change: max-height;
+}
+
+/* Add responsive optimizations */
+@media (max-width: 768px) {
+  .banner-image {
+    height: auto;
+    max-height: 300px;
+    object-fit: cover;
+  }
+  
+  .partner-section,
+  .sponsor-container,
+  .donate-container,
+  .volunteer-container {
+    flex-direction: column;
+  }
+}
+
+/* Optimize form submission feedback */
+.submit-button {
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  will-change: transform, background-color;
+}
+
+.submit-button:active {
+  transform: scale(0.98);
+}
+
+/* Add loading state for form submission */
+.submit-button.loading {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.submit-button.loading::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: button-loading 0.8s linear infinite;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@keyframes button-loading {
+  to {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+/* Add Partner-specific styles */
+
+/* Partner page title animations */
+.ph {
+  position: relative;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.ph::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #e6c832;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s ease;
+}
+
+.ph.visible::after {
+  transform: scaleX(1);
+}
+
+/* Partner page image optimizations */
+.story-image,
+.organization-image {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.story-image:hover,
+.organization-image:hover {
+  transform: scale(1.02);
+}
+
+/* Partner section layout optimizations */
+.story-content {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem;
+  margin: 2rem auto;
+  max-width: 1200px;
+  transition: opacity 0.3s ease;
+}
+
+.story-content.reverse-layout {
+  flex-direction: row-reverse;
+}
+
+/* Partner text content optimizations */
+.story-text {
+  flex: 1;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.story-text:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Partner image container optimizations */
+.story-image-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.story-image-container:hover {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive optimizations for Partner page */
+@media (max-width: 768px) {
+  .story-content {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .story-content.reverse-layout {
+    flex-direction: column;
+  }
+
+  .story-text {
+    padding: 1rem;
+  }
+
+  .story-image-container {
+    width: 100%;
+    margin: 1rem 0;
+  }
+
+  .story-image,
+  .organization-image {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: cover;
+  }
+}
+
+/* Loading state animations for Partner page */
+.story-section {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.story-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optimize performance for Partner page animations */
+.story-section,
+.story-content,
+.story-text,
+.story-image-container {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}

@@ -1,0 +1,457 @@
+.h1Featured {
+  text-align: left;
+  margin-bottom: 1rem; /* Reduced from 1.5rem to 1rem */
+  font-family: "Poppins";
+  font-weight: 600;
+  font-size: 1.5em;
+}
+
+.featured-highlights {
+  padding: 1rem;
+  font-family: Arial, sans-serif;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.mainfeatured {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+.highlights-header {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 0;
+  margin-bottom: 2rem;
+  box-sizing: border-box;
+}
+
+.highlights-header .img {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.highlightbg {
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+.highlightstext {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.highlightstext p {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  margin: 0;
+  font-family: 'Poppins';
+  font-weight: 600;
+  color: #242424;
+  width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.highlightstext .explore {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  font-weight: 400;
+  color: #696969;
+  margin-bottom: 1rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.report-link {
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: #000 !important;
+  font-family: "Poppins";
+  transition: all 0.3s ease;
+}
+
+.report-link:hover {
+  color: #ff0000 !important;
+}
+
+.highlights-grid {
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+  margin-right: 2rem;
+}
+
+.highlight-card {
+  border-radius: 10px;
+  overflow: hidden;
+  width: 300px;
+  text-align: left;
+}
+
+.card-image {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0.5rem;
+  font-family: 'Poppins';
+  color: #242424;
+}
+
+.card-description {
+  font-size: 1rem;
+  color: #555;
+  margin: 0.5rem;
+  font-family: 'Poppins';
+}
+
+.card-link {
+  display: block;
+  margin: 0.5rem;
+  color: #000;
+  text-decoration: none;
+  font-weight: 600;
+  font-family: 'Poppins';
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1200px) {
+  .highlights-grid {
+    gap: 2rem;
+  }
+
+  .highlight-card {
+    width: 280px;
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .featured-highlights {
+    padding: 0.5rem;
+  }
+
+  .mainfeatured {
+    padding: 0 0.5rem;
+  }
+
+  .highlights-header {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .highlightbg {
+    max-height: 300px;
+    margin-bottom: 1rem;
+  }
+
+  .highlightstext {
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .highlightstext p,
+  .highlightstext .explore {
+    text-align: center;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .highlight-card {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .card-image {
+    height: 200px;
+  }
+
+  .highlightbg {
+    height: 15rem;
+  }
+
+  .h1Featured {
+    font-size: 1.3em;
+    margin-bottom: 0.75rem; /* Reduced from 0.2rem to 0.75rem */
+  }
+
+  .highlights-header {
+    margin-bottom: 0.75rem; /* Reduced from 1rem to 0.75rem */
+  }
+
+  .highlights-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .highlights-header p, 
+  .highlights-header .explore {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .featured-highlights {
+    padding: 0.25rem;
+  }
+
+  .mainfeatured {
+    padding: 0 0.25rem;
+  }
+
+  .highlights-header {
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .highlightbg {
+    max-height: 250px;
+  }
+
+  .highlightstext {
+    padding-top: 3.5rem;
+  }
+
+  .highlightstext p {
+    font-size: 1rem;
+  }
+
+  .highlightstext .explore {
+    font-size: 0.95rem;
+  }
+
+  .report-link {
+    font-size: 0.9rem;
+  }
+
+  .h1Featured {
+    font-size: 1.2em;
+    margin-bottom: 0.5rem; 
+    margin-top: 1.5rem;
+  }
+
+  .highlights-header {
+    margin-bottom: 0.5rem; /* Reduced from 1rem to 0.5rem */
+    gap: 1rem;
+    padding: 0.5rem;
+  }
+
+  .highlights-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .highlights-header p, 
+  .highlights-header .explore {
+    font-size: 1rem;
+    padding: 0 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .highlightstext {
+    gap: 0.5rem;
+  }
+
+  .highlights-header .report-link {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  .highlightbg {
+    max-height: 15rem;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+  }
+}
+
+@media screen and (min-width: 1400px) {
+  .h1Featured {
+    font-size: 1.8em;
+  }
+
+  .highlights-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .highlights-header p {
+    font-size: 1.3rem;
+  }
+
+  .highlights-header .explore {
+    font-size: 1.3rem;
+  }
+
+  .card-title {
+    font-size: 1.35rem;
+  }
+
+  .card-description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+}
+
+@media screen and (max-width: 375px) {
+  .featured-highlights,
+  .mainfeatured {
+    padding: 0;
+  }
+
+  .highlights-header {
+    gap: 0.25rem;
+  }
+
+  .highlightbg {
+    max-height: 180px;
+  }
+
+  .highlightstext {
+    width: 90%;
+    padding: 0.25rem;
+  }
+
+  .highlightstext p {
+    font-size: 0.85rem;
+  }
+
+  .highlightstext .explore {
+    font-size: 0.8rem;
+  }
+
+  .report-link {
+    font-size: 0.8rem;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .h1Featured {
+    font-size: 1.7em;
+  }
+
+  .highlights-header h1 {
+    font-size: 2.1rem;
+    line-height: 1.3;
+  }
+
+  .highlights-header p {
+    font-size: 1.25rem;
+    width: 28rem;
+  }
+
+  .highlights-header .explore {
+    font-size: 1.25rem;
+    width: 30rem;
+  }
+
+  .highlight-card {
+    width: 320px;
+  }
+
+  .card-title {
+    font-size: 1.3rem;
+  }
+
+  .card-description {
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+}
+
+@media screen and (min-width: 1201px) and (max-width: 1279px) {
+  .h1Featured {
+    font-size: 1.65em;
+  }
+
+  .highlights-header h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+  }
+
+  .highlights-header p {
+    font-size: 1.2rem;
+    width: 26rem;
+  }
+
+  .highlights-header .explore {
+    font-size: 1.2rem;
+    width: 29rem;
+  }
+
+  .highlight-card {
+    width: 310px;
+  }
+
+  .card-title {
+    font-size: 1.25rem;
+  }
+
+  .card-description {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+}
+
+@media screen and (max-width: 455px) {
+  .featured-highlights {
+    padding: 0.25rem 0;
+  }
+
+  .mainfeatured {
+    padding: 0;
+  }
+
+  .highlights-header {
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .highlightbg {
+    max-height: 200px;
+  }
+
+  .highlightstext {
+    padding: 0.5rem;
+    width: 95%;
+    margin: 0 auto;
+  }
+
+  .highlightstext p {
+    font-size: 0.9rem;
+  }
+
+  .highlightstext .explore {
+    font-size: 0.85rem;
+  }
+
+  .report-link {
+    font-size: 0.85rem;
+  }
+}
